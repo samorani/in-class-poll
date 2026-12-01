@@ -1,0 +1,795 @@
+[
+  {
+    "id": "Practice-1",
+    "chapter": 2,
+    "chapter_title": "Working in the Terminal",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "A bookkeeper opens the terminal on her office computer. The prompt shows that she is in her home folder. She types mkdir receipts_2026 and presses Enter. The terminal prints nothing and shows the prompt again. What has happened, and how can she confirm it?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The command failed without saying why; typing it a second time will create the folder."
+      },
+      {
+        "letter": "b",
+        "text": "The folder was created in her home folder; ls will list receipts_2026 there."
+      },
+      {
+        "letter": "c",
+        "text": "The folder was created and the terminal is now inside it; pwd will show that."
+      },
+      {
+        "letter": "d",
+        "text": "The command is still waiting for input; Control+C will make it finish and report."
+      }
+    ],
+    "answer": "(b). A successful mkdir prints nothing and returns to the prompt: silence is how the terminal reports success, and listing the folder confirms what the command did. (a) expects a message for success and takes silence for failure; a failure would have printed an error to read. (c) confuses mkdir with cd: creating a folder does not move the terminal into it, so pwd still prints the home folder. (d) confuses a finished command with one that is waiting: the prompt has come back, so nothing is running, and Control+C stops or abandons a command and does not complete one.",
+    "correct": "b"
+  },
+  {
+    "id": "Practice-2",
+    "chapter": 2,
+    "chapter_title": "Working in the Terminal",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A volunteer keeps the files of a fundraiser page in the folder fundraiser, inside her home folder. With that folder open in VS Code, she types ls in VS Code’s terminal and sees donors.csv and page.html. Later she opens the Terminal application from Spotlight, types ls, and sees Desktop, Documents, Downloads, and fundraiser, but neither file. What explains the difference?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The two terminals are in different folders, and ls lists only the folder that the terminal is in."
+      },
+      {
+        "letter": "b",
+        "text": "The two files were deleted between the two commands, and the second listing shows what is left."
+      },
+      {
+        "letter": "c",
+        "text": "The Terminal application lists only folders, and files appear in it only with ls -a."
+      },
+      {
+        "letter": "d",
+        "text": "VS Code keeps its own copy of a project’s files, and the Terminal application cannot list that copy."
+      }
+    ],
+    "answer": "(a). VS Code’s terminal opens in the folder that VS Code has open, here fundraiser. The Terminal application opens in the home folder, and the second listing is the home folder’s: it includes fundraiser itself as one of the names. ls shows the contents of the current folder only, so the two files are one level down; cd fundraiser and then ls would list them. (b) reads a listing of another folder as evidence of a deletion. (c) invents a difference between the two terminals: the commands are the same in both, and ls -a adds hidden names, not ordinary files. (d) supposes that VS Code has files of its own, while both terminals look at the same folders on the same disk.",
+    "correct": "a"
+  },
+  {
+    "id": "Practice-3",
+    "chapter": 2,
+    "chapter_title": "Working in the Terminal",
+    "difficulty": "Easy",
+    "type": "SA",
+    "text": "On the computer of a bike-repair shop, ls -l in the folder of the shop’s application reports four items. The line for photos begins with d. repairs_app.py, the program, is 5,120 bytes and was last changed on August 3. repairs.csv is 31,877 bytes and was last changed today at 10:41 a.m. repairs_backup.csv is 0 bytes and was last changed on October 1. Which statements are true? Select all that apply.\n\n(a) photos is a folder.\n(b) If repairs.csv were damaged today, repairs_backup.csv could restore the repairs recorded up to October 1.\n(c) Someone changed the program this morning.\n(d) The listing would have shown a file named .env if the folder had one.\n\nType the letters of the statements that are true.",
+    "answer": "(a). (a) is true: in ls -l, a line that begins with d is a folder. (b) is false: a file of 0 bytes is empty, so the backup holds no repairs at all, whatever its name and date suggest. (c) is false: the program was last changed on August 3; the file that changed this morning is repairs.csv, the records. (d) is false: -l adds details to the names that plain ls shows, and names that begin with a dot are left out unless the command has -a."
+  },
+  {
+    "id": "Practice-4",
+    "chapter": 2,
+    "chapter_title": "Working in the Terminal",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A coworker at a landscaping company tells you to clear out last year’s job exports from the folder exports with rm *2025*. You first run ls *2025*. It lists five names. Four are the job exports: jobs_2025_q1.csv, jobs_2025_q2.csv, jobs_2025_q3.csv and jobs_2025_q4.csv. The fifth is taxes_2025.pdf, a tax file that the company must keep. (a) What does the listing tell you about the coworker’s command? (b) Write a command that deletes the four job exports and nothing else. (c) Say how you would check your command before running it.",
+    "answer": "The terminal replaces a pattern with every name that matches it before the command runs, so ls *2025* shows exactly the names that rm *2025* would receive. The coworker’s command would delete taxes_2025.pdf together with the four exports, without a question and without a Trash. A narrower pattern is rm jobs_2025*. Before running it, type ls jobs_2025* and read the result: four names, all of them job exports. Full credit needs: (1) the coworker’s command would also delete the tax file, permanently, because the pattern matches it; (2) a command whose pattern matches the four exports only; (3) ls with that same pattern first. Also acceptable: rm jobs_2025_q?.csv, rm jobs_2025_q[1-4].csv, rm *2025*.csv, or rm followed by the four names typed in full."
+  },
+  {
+    "id": "Practice-5",
+    "chapter": 3,
+    "chapter_title": "Building Your First Web App",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "A tax-preparation office built a fee estimator with an AI assistant: one file, index.html, with its HTML, CSS and JavaScript inside and no server behind it. The file is kept in a repository on GitHub. The office emails the file to a client, who double-clicks it on her own laptop, ticks three forms, and sees an estimate of $240. Which computer ran the program that calculated the $240?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The office’s computer, where the page was built. Her browser sent it the three forms."
+      },
+      {
+        "letter": "b",
+        "text": "GitHub’s computers, which hold the repository and run the page for whoever opens it."
+      },
+      {
+        "letter": "c",
+        "text": "The client’s laptop. Her browser read the whole file and ran the JavaScript in it."
+      },
+      {
+        "letter": "d",
+        "text": "The AI assistant’s computers, because the assistant wrote the calculation."
+      }
+    ],
+    "answer": "(c). A one-file page has no server: the browser reads the whole file from the client’s disk and runs its JavaScript there, so the arithmetic happens on her laptop, and nothing she enters leaves it. The misunderstandings: (a) the page sends what is typed to the computer where it was built, when nothing connects the two; (b) GitHub runs the page, when it only holds the repository’s files, and the client’s copy came by email; (d) the assistant stays involved after writing the code, when its work ended with the file.",
+    "correct": "c"
+  },
+  {
+    "id": "Practice-6",
+    "chapter": 6,
+    "chapter_title": "Working on Branches",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "You keep a laundromat’s price page in a repository on GitHub. On main, with everything committed and pushed, you run git switch -c senior-discount, and Git answers Switched to a new branch 'senior-discount'. You have not yet asked the AI assistant for anything. What has the command changed?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "No file and no commit. senior-discount is a second name for the commit you were on."
+      },
+      {
+        "letter": "b",
+        "text": "The folder. Git copied the project into a second folder for the branch, and main keeps the first."
+      },
+      {
+        "letter": "c",
+        "text": "GitHub. The repository there now has a branch named senior-discount, which a co-worker’s pull would bring."
+      },
+      {
+        "letter": "d",
+        "text": "The history. Git added a commit that records where the branch senior-discount starts."
+      }
+    ],
+    "answer": "(a). A new branch starts at the commit you are on: the two names refer to the same commit, the files in the folder are the same, and the history has gained nothing. The difference appears at the next commit, which moves senior-discount and leaves main where it was. In a practice run, ls listed the same file before and after the command, and git log --oneline showed one commit carrying both names. The misunderstandings: (b) a branch is a copy of the project in another folder, when there is one folder whose contents depend on the branch you are on; (c) a branch you create appears on GitHub, when it stays in the local repository; (d) creating a branch is recorded as a commit, when only git commit adds one.",
+    "correct": "a"
+  },
+  {
+    "id": "Practice-7",
+    "chapter": 7,
+    "chapter_title": "Working from Two Computers",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "You keep a museum shop’s page in a repository on GitHub, with one clone on the office computer and one at home. Both clones had the commit Free shipping on orders over 50 dollars, which added one line to the page. Today, at the office, the offer ended: you deleted that line from index.html, checked the page, committed with the message End the free shipping offer, and pushed. This evening you run git pull at home, where you have made no commit since. What does the home computer have after the pull?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The page without the free-shipping line, and a history from which the free-shipping commit is gone, because the new commit replaced the commit that added the line."
+      },
+      {
+        "letter": "b",
+        "text": "The page without the free-shipping line, and a history that lists the free-shipping commit and, above it, the commit that removes the line."
+      },
+      {
+        "letter": "c",
+        "text": "The page with the free-shipping line, and a history with the new commit, because a pull updates the history and leaves the files in the folder as they were."
+      },
+      {
+        "letter": "d",
+        "text": "A merge conflict, because the home clone still holds the line that the office deleted."
+      }
+    ],
+    "answer": "(b). Deleting the line and committing adds a commit to the history; it does not take the earlier commit away. The new commit was pushed like any other, and the pull at home fetches it and moves main forward to it, so the line is gone from the page and the history keeps both commits. In a practice run the pull printed Fast-forward, the top two lines of the history at home were End the free shipping offer and Free shipping on orders over 50 dollars, and the page had lost the line. The misunderstandings: (a) a commit that removes a change replaces the commit that made it, when a commit only adds to the history; (c) a pull changes the history and not the files, when it also brings the files in the folder to the newest commit; (d) the two computers now disagree, when the home clone only lacks one commit and has none of its own to combine with it.",
+    "correct": "b"
+  },
+  {
+    "id": "Practice-8",
+    "chapter": 7,
+    "chapter_title": "Working from Two Computers",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "You keep a walking-tour company’s page in a repository on GitHub. From main, which was pushed, you created a branch group-rate, had the AI assistant add a group rate at the end of index.html, tested it, and committed there. Then you switched to main, corrected the phone number near the top of the file, checked it, and committed. You have not pushed since you created the branch. Now, on main, you run git merge group-rate, and Git’s answer includes the line Merge made by the 'ort' strategy. Which statements are true? Select all that apply.\n\n(a) This merge was not a fast-forward. main had a commit that the branch lacked, so Git added a merge commit that joins the two.\n(b) The page in the folder now has the corrected phone number and the group rate, a combination that no test of yours has run.\n(c) If the two commits had changed the same line, the merge would have stopped with a conflict for you to resolve.\n(d) GitHub has none of these three commits (the group rate, the phone number, the merge) until you push.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (b), (c), (d). All four are true. (a) A fast-forward is possible only when the branch you are on has no commit that the other lacks. Here main had the phone number, so Git made a merge commit with both lines of commits behind it. (b) The group rate was tested on a page with the old phone number, and the phone number was checked on a page without the group rate, so reload the page and check both before you push. (c) Git combined the two commits by itself because they changed different parts of the file. Two versions of the same line stop a merge of two branches just as they stop a pull. (d) A merge happens in the local repository: in a practice run, git status then said Your branch is ahead of 'origin/main' by 3 commits."
+  },
+  {
+    "id": "Practice-9",
+    "chapter": 7,
+    "chapter_title": "Working from Two Computers",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "A recycling center’s page is in a repository on GitHub. At the office you added Thursdays to the drop-off line, committed, and pushed. At home, without pulling, you extended drop-off to 7 pm on the same line and committed. Both changes are wanted. git pull then printed CONFLICT (content): Merge conflict in index.html, and the file now contains:\n\n<<<<<<< HEAD\n<p>Drop-off: Tuesdays, 4 to 7 pm.</p>\n=======\n<p>Drop-off: Tuesdays and Thursdays, 4 to 6 pm.</p>\n>>>>>>> 1812165fab8937bdd351b7dcbb788093cf3bc115\n\nWhich statements are true? Select all that apply.\n\n(a) Git chose the home version for the page. The lines after ======= only record the version that it set aside.\n(b) Deleting the three marker lines and saving the file completes the merge.\n(c) The pull also sent the home commit to GitHub, so the office computer can pull it now.\n(d) Neither line, kept as it stands, states both changes. The line to write is <p>Drop-off: Tuesdays and Thursdays, 4 to 7 pm.</p>.\n(e) git status now reports a clean working tree, because both changes are committed.\n\nType the letters of the statements that are true.",
+    "answer": "(d). (a) is false: Git chose nothing. It stopped partway through the merge and left both versions in the file, the home version between <<<<<<< HEAD and ======= and the fetched one after it. (b) is false: without the markers the file would still hold two contradictory lines, and after the file is right it must be marked as resolved with git add index.html and the merge completed with a commit; until then Git accepts no other commit. (c) is false: a pull only brings commits down, and the home commit reaches GitHub with the push that follows the merge. (d) is true: the home line lacks Thursdays and the office line ends at 6 pm, so the right line combines them, and you read the page before you push. (e) is false: in a practice run the status said You have unmerged paths and listed both modified:   index.html."
+  },
+  {
+    "id": "Practice-10",
+    "chapter": 7,
+    "chapter_title": "Working from Two Computers",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "You coach in a youth soccer league and keep its schedule page in a repository on GitHub. The folder on your laptop also holds roster.csv, with the players’ names and their parents’ phone numbers, which has never been committed. You create a .gitignore file with the one line roster.csv, commit .gitignore, and push. A second coach then clones the repository. Which statements are true? Select all that apply.\n\n(a) The second coach’s folder contains .gitignore.\n(b) The second coach’s folder contains roster.csv, because .gitignore names it.\n(c) On your laptop, git status no longer lists roster.csv, and git add . skips it.\n(d) If your laptop is lost, the roster can be recovered from GitHub.\n(e) Listing the file in .gitignore removed it from your working folder.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (c). (a) is true: .gitignore is itself a committed file, so every clone gets it and leaves out the same files. (b) is false: naming a file in .gitignore keeps it out of commits, and a clone contains only what is in commits. (c) is true: Git stops reporting an ignored file that was never tracked, and git add . skips it. (d) is false: GitHub holds only what was committed and pushed, so the roster exists in one place, the working folder on your laptop, and needs a backup of another kind. (e) is false: the file is still in the folder, and Git has only stopped mentioning it."
+  },
+  {
+    "id": "Practice-11",
+    "chapter": 4,
+    "chapter_title": "Tracking Changes with Git",
+    "difficulty": "Easy",
+    "type": "SA",
+    "text": "You take over a deli’s order page from a co-worker who has left. Each of her three commits changed one thing, and one of them added a $4 delivery fee:\n\n% git log --oneline\n08cc62b (HEAD -> main, origin/main, origin/HEAD) final version\n0c67d44 more changes\n8cc1009 update\n7c9ff7c First version of the page\n\nThe owner asks you to take the delivery fee out and keep everything else. Why does this history not tell you which commit to undo? Write the message that the delivery-fee commit should have had, and say what a commit message is for.",
+    "answer": "None of the three messages says what its commit changed, so the delivery fee could be in any of them, and you would have to examine the three commits one by one to find it. The commit should have been called something like Add a 4-dollar delivery fee. A commit message says what the change does, so that weeks later you, or whoever takes over, can find a change in the history, for example to undo it. Full credit needs: (1) the messages do not describe the changes, so the history cannot identify the commit; (2) a message that names the delivery fee and what was done with it; (3) the purpose: finding a change in the history later. Also acceptable: any wording of the message that states the change, such as Charge 4 dollars for delivery."
+  },
+  {
+    "id": "Practice-12",
+    "chapter": 7,
+    "chapter_title": "Working from Two Computers",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "You keep an auto repair shop’s price page in a repository on GitHub, and you work on it at the shop’s computer and on a laptop at home. Both clones stay on main. Each time you sit down to work on the page, at either computer, you follow two rules. (a) What do you run before you change anything, and what goes wrong at your next push if you skip it? (b) What do you do before you leave the computer, and what goes wrong at the other computer if you skip it?",
+    "answer": "Before changing anything, run git pull, so that the work starts from the version that GitHub has. If you skip it and the other computer has pushed in the meantime, your commit is made on an old version and the two histories diverge: the next git push is refused, and you have to pull, which merges the two (and stops with a conflict if both changed the same line), and check the combined page before pushing again. Before leaving, commit what you tested and run git push; git status should then say that the branch is up to date with origin/main and that there is nothing to commit. If you skip it, a pull at the other computer brings nothing, and the work exists on one disk only: a commit that was not pushed is in that computer’s local repository, and an edit that was not committed is only in its working folder. Full credit needs: (1) pull first, with the consequence of skipping it (diverged histories, a refused push, a merge to check, possibly a conflict); (2) commit and push last, with the consequence of skipping it (the other computer does not get the work, and the only copy is on one computer); (3) the difference between committed and pushed, in either part. Also acceptable: git status named as the check that nothing is left to commit or to push."
+  },
+  {
+    "id": "Practice-13",
+    "chapter": 7,
+    "chapter_title": "Working from Two Computers",
+    "difficulty": "Extra hard",
+    "type": "SA",
+    "text": "You keep a bagel shop’s price page in a repository on GitHub. On a branch new-prices, you had the AI assistant raise the price of a dozen bagels from $14 to $16, checked the page, and committed. Then you ran:\n\n% git merge main\nAlready up to date.\n% git switch main\nSwitched to branch 'main'\nYour branch is up to date with 'origin/main'.\n% git push\nEverything up-to-date\n\nA co-worker’s git pull answers Already up to date., and her page still says $14. (a) Where is the new price now? (b) Which of your commands was run on the wrong branch, and why did Git answer it with Already up to date.? (c) Give the commands that bring the new price to GitHub.",
+    "answer": "The new price is in one commit on the branch new-prices, in the local repository of your laptop and nowhere else. git merge main was run while you were on new-prices. A merge brings the named branch into the branch you are on, so the command asked for main’s commits to be brought into new-prices, which already had them, and that is what Already up to date. reports. The two later messages are accurate as well, and they describe main: it never received the commit, so it is still at the commit that GitHub has, and the push found nothing to send. No message says anything about the commit on new-prices. The repair, on main: git merge new-prices, which is a fast-forward, a reload to check that the page says $16, and git push. The co-worker then pulls. Full credit needs: (1) the commit is on new-prices, on the laptop only; (2) git merge main was run on new-prices; a merge brings the named branch into the branch you are on, and new-prices already had every commit of main; (3) on main, git merge new-prices, then git push. Also acceptable: an answer that leaves out the reload."
+  },
+  {
+    "id": "Practice-14",
+    "chapter": 10,
+    "chapter_title": "How Web Requests Work",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "On your laptop you are testing two Flask applications for a hardware store at the same time, each started in its own terminal window. The price list answers at http://127.0.0.1:5000/items and the staff schedule at http://127.0.0.1:5001/items. Both applications have a route for /items. Which part of the address decides which of the two programs receives a request?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The scheme, http, because it says how the browser talks to each program."
+      },
+      {
+        "letter": "b",
+        "text": "The host, 127.0.0.1, because it names one program on the laptop."
+      },
+      {
+        "letter": "c",
+        "text": "The path, /items, because a route ties that path to one program."
+      },
+      {
+        "letter": "d",
+        "text": "The port, because each program listens at its own numbered entry point."
+      }
+    ],
+    "answer": "(d). Both addresses name the same computer, and the port is the numbered entry point on that computer where one program listens: a request to 5000 reaches the price list and a request to 5001 reaches the schedule. The misunderstandings: (a) the scheme says how to talk to a server and is the same in both addresses; (b) the host names a computer, not a program, and 127.0.0.1 is this laptop in both addresses; (c) the path chooses a function inside the program that has already received the request, which is why both programs can have a route for /items.",
+    "correct": "d"
+  },
+  {
+    "id": "Practice-15",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "A veterinary clinic’s appointment application keeps its accounts and appointments in the SQLite file clinic.db, in the project folder on the front-desk laptop. Before the first commit, you add the line clinic.db to .gitignore and tell the owner. She answers: “Good, so the records are taken care of.” What does that line do for the file?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "It keeps the file out of every commit, and it neither protects the file nor makes a copy of it."
+      },
+      {
+        "letter": "b",
+        "text": "It sends the file to GitHub with the next push, into a private area that only the repository’s owner can open."
+      },
+      {
+        "letter": "c",
+        "text": "It encrypts the file on the laptop, so that someone who copies the file cannot read the records in it."
+      },
+      {
+        "letter": "d",
+        "text": "It keeps a backup of the file inside the hidden .git folder, from which a lost file can be restored."
+      }
+    ],
+    "answer": "(a). An ignore line changes what Git reports and what it offers to commit, and nothing else. The file stays in the folder, readable by anyone who can open it, and no second copy of it exists anywhere: if the laptop’s disk fails, GitHub can give back the code and none of the records. Protecting the file and backing it up remain the clinic’s job. The misunderstandings: (b) an ignored file still travels to GitHub, when it is in no commit and therefore in no push; (c) Git encrypts files, when it does nothing to the contents of the working folder; (d) ignoring makes a backup, when Git keeps copies only of what is committed and an ignored file is in no commit.",
+    "correct": "a"
+  },
+  {
+    "id": "Practice-16",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A bookstore chain’s site has no accounts. A visitor chooses a store in a POST form, and the server answers by setting a plain cookie, store=riverside, which it reads on later visits to show that store’s opening hours. The application writes nothing to a file or a database. The marketing manager asks you how many visitors chose each store. Where is that information?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "Only in the visitors’ browsers: each holds its own choice, and the server kept no record that could be counted."
+      },
+      {
+        "letter": "b",
+        "text": "In a cookie file in the project folder, where the server saves a copy of every cookie that it sets."
+      },
+      {
+        "letter": "c",
+        "text": "In the server’s terminal, where the line for each request shows the cookies that the browser sent."
+      },
+      {
+        "letter": "d",
+        "text": "In app.py, where the line that sets the cookie keeps the values that it has given out."
+      }
+    ],
+    "answer": "(a). The server attaches the cookie to its response and keeps nothing; each browser stores its own cookie and sends it back with later requests, so the server learns one visitor’s choice at the moment that visitor’s request arrives and has no list to count. To answer the manager, the application would have to write each choice into a file or a table when it is made. The misunderstandings: (b) the server keeps the cookies it sets; (c) the terminal’s line shows cookies, when it shows the method, the path and the status code, and the choice itself traveled in the body of a POST; (d) code accumulates data, when app.py only says how to set the cookie.",
+    "correct": "a"
+  },
+  {
+    "id": "Practice-17",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A music school’s Flask site has accounts and a SQLite database. Two people open the same address, /lessons, at the same moment. Teresa, a teacher, sees every lesson of the week with the students’ names. Abel, a student, sees only his own lesson, and the source of his page contains no other student’s name. How does one address produce two different pages?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The server sends both browsers the full list, and JavaScript in each page removes the rows its user may not see."
+      },
+      {
+        "letter": "b",
+        "text": "The server keeps one finished page per user in the templates folder and sends the one that matches the browser."
+      },
+      {
+        "letter": "c",
+        "text": "Each browser holds its own copy of the database and builds the page from the rows in that copy."
+      },
+      {
+        "letter": "d",
+        "text": "The server builds each page when it is asked for, from the database and the session cookie, which says who is asking."
+      }
+    ],
+    "answer": "(d). The path chooses the function, and the function runs once for each request: it reads the user ID from the session cookie that came with the request, reads the rows that this user may see from the one database, and fills the template with them. Two requests with two cookies give two pages. The misunderstandings: (a) the page does the filtering, which the source of Abel’s page rules out, and which would hand every student the whole list; (b) a template is a finished page, when it is a page with gaps that the server fills at each request; (c) the database is in the browser, when it is one file on the server that every request reads.",
+    "correct": "d"
+  },
+  {
+    "id": "Practice-18",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A credit union’s Flask site keeps each member’s login in Flask’s signed session cookie, and only the developer knows the secret key. To save a database lookup on every page, the AI assistant proposes to store in that cookie, next to the member’s user ID, the internal risk rating that the staff gave the member, which members must never see. “It is safe there,” its reply says, “because the cookie is signed.” What is wrong with the proposal?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "Nothing: without the secret key, a member can neither read the rating nor change it."
+      },
+      {
+        "letter": "b",
+        "text": "The signature stops a member from changing the rating, not from reading it: the session data is encoded, not encrypted."
+      },
+      {
+        "letter": "c",
+        "text": "A member can change the rating in the developer tools, because the signature covers only the user ID."
+      },
+      {
+        "letter": "d",
+        "text": "The rating is lost whenever the server restarts, because the server keeps the session data in its memory."
+      }
+    ],
+    "answer": "(b). Flask signs the session cookie to detect tampering and does not encrypt it. Anyone who holds the cookie, the member first of all, can decode the session data and read the rating. In a run made for this problem, the first part of such a cookie decoded to the user ID with the stored value in plain words beside it. A fact that the visitor must not see stays in the database, and the server reads it there. The misunderstandings: (a) signing hides the contents; (c) the signature covers part of the data, when it is computed from all of the session data, so any edit invalidates it; (d) the server holds the session, when Flask’s default session is kept entirely in the cookie.",
+    "correct": "b"
+  },
+  {
+    "id": "Practice-19",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Hard",
+    "type": "MC",
+    "text": "An equipment-rental shop’s staff site uses Flask’s default sessions: the session cookie holds only the employee’s user ID and a signature made with the application’s secret key. The server accepts any cookie whose signature matches, and it keeps no list of sessions. Someone copied the value of Noor’s cookie from an unattended computer and now uses the copy in another browser. Which action makes the server stop accepting the copy?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "Noor clicks Log out in the browser where she is logged in."
+      },
+      {
+        "letter": "b",
+        "text": "The developer replaces the secret key with a new one and restarts the server."
+      },
+      {
+        "letter": "c",
+        "text": "Noor changes her password, which changes the hash in her row of the users table."
+      },
+      {
+        "letter": "d",
+        "text": "The developer stops the server and starts it again with the same secret key."
+      }
+    ],
+    "answer": "(b). The server accepts any cookie whose signature matches its data under the current key, and it has no list of sessions from which to remove one. With a new key, every signature made with the old key stops matching, so the copy is rejected. So is every other cookie: all employees log in again, with their accounts and passwords unchanged. In a run made for this problem, the copy was accepted after the logout, after a new password and after a restart, and refused only after the key changed. The misunderstandings: (a) logging out cancels the session on the server, when it only removes the cookie from Noor’s browser; (c) the cookie depends on the password, when it holds the user ID and a signature and nothing derived from the password; (d) a restart clears the logins, when the cookie is in the browser and the same key still validates it.",
+    "correct": "b"
+  },
+  {
+    "id": "Practice-20",
+    "chapter": 10,
+    "chapter_title": "How Web Requests Work",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A charity’s Flask site has a pledge form: a visitor types an amount and clicks Pledge, and the server appends the amount to a file. The form is a POST form, its route accepts only POST, and the application has no protection of its own against a repeated request. Which statements are true? Select all that apply.\n\n(a) After a pledge, the amount appears neither in the address bar nor in the line that the server’s terminal prints for the request.\n(b) Because the form uses POST, the amount is encrypted on its way from the browser to the server.\n(c) If the visitor reloads the page after pledging and agrees to send the form again, the file gains a second line.\n(d) A visitor who types the form’s address into the address bar and presses Enter adds a pledge with an empty amount.\n(e) By the rule that makes this a POST form, a form that only searches the list of past pledges would be a GET form.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (c), (e). (a) is true: a POST form sends its data in the body of the request, and both the address and the terminal’s line stop at the path. (c) is true: the browser’s question before resending is the only protection there is, and once the visitor agrees, the server does what it does with every pledge. (e) is true: the rule is GET for reading and POST for anything that changes a record or performs an action; a pledge changes the file, and a search changes nothing. (b) is false: POST decides where the data travels in the request, and it does not encrypt anything; encryption is the job of https. (d) is false: an address typed into the address bar sends a GET, and a route that accepts only POST answers Method Not Allowed, a 405, and writes nothing. A run made for this problem gave two lines in the file after the resend and 405 for the typed address."
+  },
+  {
+    "id": "Practice-21",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "A community theater’s Flask site keeps its ushers’ accounts in a SQLite database and their logins in Flask’s signed session cookie; the secret key is a fixed line in app.py. You started the server this morning and you are logged in. The home page lists the registered ushers. The statements describe four things that happen next, in this order, and what follows each. Which statements are true? Select all that apply.\n\n(a) You open the home page in a private window. The page shows you as logged in, because the server remembers this morning’s login.\n(b) A new usher registers from another browser. Your next reload of the home page lists her.\n(c) You stop the server and start it again. Your next reload, in the first window, still lists the new usher, and you are still logged in.\n(d) You delete the session cookie in the developer tools. Your next request is treated as coming from a visitor who is not logged in.\n\nType the letters of the statements that are true.",
+    "answer": "(b), (c), (d). Each change takes effect according to where the thing is kept. (a) is false: the server keeps no memory of who logged in. The login is the session cookie in the first window’s browser, and a private window has no such cookie, so the server treats it as a visitor who is not logged in. (b) is true: the function reads the rows from the database at every request, so a row written a moment ago is on the next page. (c) is true: the database file is on the disk, and a restart does not touch it; you are still logged in, because the cookie is in your browser and the key, a fixed line in app.py, did not change. (d) is true: the login is the cookie, and a request without it is anonymous; your account is untouched."
+  },
+  {
+    "id": "Practice-22",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "A payroll office’s Flask site was built with an AI assistant. Its login form is a POST form. The users table has three columns: id, username, and password_hash. After a successful login, the server puts the user’s ID in Flask’s signed session cookie. Ravi types his username and password and clicks Log in. Which statements are true? Select all that apply.\n\n(a) His password travels in the body of the request, so it appears neither in the address bar nor in the line that the server’s terminal prints.\n(b) The server receives the password as he typed it and checks it against the hash stored in his row.\n(c) To check the password, the server turns the stored hash back into a password and compares the two.\n(d) After the login, the browser sends his password again with every request, inside the session cookie.\n(e) After the login, his row in the users table records that he is logged in.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (b). (a) is true: a POST form’s data is in the body, and the address and the terminal’s line stop at /login. (b) is true: the body is out of the address and the log, and it is not hidden from the server, which needs the typed password to check it against the stored hash and never needs to store it. (c) is false: a hash is computed by a method that cannot be run backwards; the check starts from the typed password. (d) is false: the password is sent once, and the cookie that the browser sends afterwards holds the user ID and a signature. (e) is false: the table has no column for it, and with Flask’s default sessions the server keeps no record of who is logged in; the login is the cookie in Ravi’s browser."
+  },
+  {
+    "id": "Practice-23",
+    "chapter": 8,
+    "chapter_title": "Python Packages and Virtual Environments",
+    "difficulty": "Easy",
+    "type": "SA",
+    "text": "A campus newspaper’s program, readers.py, calculates the average number of readers per day. Its first line is import numpy as np, and the package numpy is installed in the project’s virtual environment, the folder .venv. Yesterday the program ran in a terminal whose prompt began with (.venv). This morning you open a new terminal window, go into the project folder, and run python3 readers.py. Nothing in the folder has changed since yesterday. The program stops with an error that ends:\n\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n\nWhich statements are true? Select all that apply.\n\n(a) The package was removed from .venv when yesterday’s terminal window was closed, so it has to be installed again.\n(b) The error shows a mistake in readers.py, and the next step is to ask the AI assistant to correct the file.\n(c) This window runs the laptop’s own Python, which has no numpy, until the environment is activated in it.\n(d) An environment can be activated only in the window where it was created, so the program has to be run there.\n\nType the letters of the statements that are true.",
+    "answer": "(c). Activation is a setting of one terminal window. The .venv folder and the packages in it are on the disk whether or not a window is open, and a new window uses the laptop’s own Python, which has no numpy, until you run source .venv/bin/activate there. Look at the prompt for (.venv) and run which python before touching anything else. (a) confuses activation with installation: closing a window ends the first and leaves the second alone. (b) reads the error as a fault in the code, when it says that the Python that ran the program lacks a package, and it says nothing about the lines after the import. (d) ties the environment to one window, when any window can activate it. The two error lines are from a run with Python 3.14."
+  },
+  {
+    "id": "Practice-24",
+    "chapter": 10,
+    "chapter_title": "How Web Requests Work",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A car wash’s booking page is a Flask application that runs on the office laptop, where the staff open it at http://127.0.0.1:5000/schedule. A co-worker calls you over: “The site is down.” Her browser shows Not Found, and the terminal where the server runs has just printed this line, shown here without the address and the time at its start:\n\n\"GET /shedule HTTP/1.1\" 404 -\n\nIs the server down? Say what the line shows, what she should do, and what her browser would have shown if the server program had not been running.",
+    "answer": "The server is not down. The line is the server’s record of a request that it received and answered, so the program is running. 404 is its answer that it has no page for the path that was asked for, and the path is misspelled: /shedule, where the application’s route is /schedule. She corrects the address; nothing in the application needs fixing. If the server program had not been running, the browser would have reported that 127.0.0.1 refused to connect, and the terminal would have printed nothing, because a status code is an answer and only a running server can give one. Full credit needs: (1) the server is running, because it printed a line and answered; (2) 404 means that no route matches the path, the cause is the misspelled path, and the remedy is the address, not the application; (3) a stopped server gives a refused connection, with no status code and no line. Also acceptable for (3): “the page does not load” or “connection refused” without the exact wording of the browser’s message."
+  },
+  {
+    "id": "Practice-25",
+    "chapter": 8,
+    "chapter_title": "Python Packages and Virtual Environments",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "You and a new employee, Kai, work on a pharmacy’s label-printing program, each on your own laptop. Kai clones the repository, creates a virtual environment, activates it, and runs pip install -r requirements.txt, which reports no error. With (.venv) in his prompt, he runs the program, and it stops with a ModuleNotFoundError that names the package qrcode. On your laptop the program runs. Kai proposes to run pip install qrcode and move on. (1) What does the evidence say is wrong, and where is the cause: in the program, in Kai’s setup, or in the repository? (2) Why is Kai’s command not a complete fix? (3) What do you do on your laptop, and what does Kai do afterwards?",
+    "answer": "(1) The recipe is incomplete. qrcode is installed in your environment, which is why the program runs for you, but requirements.txt does not list it, so an environment built from the file lacks it. The cause is in the repository. Kai’s setup is right: his prompt shows (.venv) and the install succeeded. The program is not at fault either: the error says that a package is missing, not that the code is wrong. (2) His command makes the program run on his laptop only. The next clone fails in the same way, and pip gives him the newest version of qrcode, which may not be the one you tested. (3) With your environment activated, run pip freeze > requirements.txt, check that the file lists qrcode and that every line has == and a version, then commit and push. Kai pulls and runs pip install -r requirements.txt again. Full credit needs: (1) requirements.txt lacks a package that your environment has, so the fault is in the repository, not in his activation and not in the code; (2) his command repairs one laptop and may install a different version; (3) rewrite the recipe from the environment that runs the program, commit and push it, and have Kai install from the file. Also acceptable for (3): adding the line by hand with the version that your pip freeze shows."
+  },
+  {
+    "id": "Practice-26",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "A ski shop rents skis through a Flask site with accounts and a database. Your prompt to the AI assistant included the rule that a customer may hold at most two reservations at a time. Its reply ends: “Done. A customer who has two reservations no longer sees the Reserve button.” You log in as a test customer who has two reservations, and the button is gone. (1) Why does this not show that the server enforces the rule? (2) Where must the check be made, and from where does it learn who is asking and how many reservations that customer holds? (3) You ask the assistant for a command that sends the Reserve request directly, as this customer, without using the page. After you run it, what do you look at to learn whether the server enforces the rule, and which result shows that it does?",
+    "answer": "(1) A page is what the server chose to draw for one visitor. The request that the Reserve button sends can be sent without the button, so a missing button says nothing about what the server does when that request arrives. (2) In the route that receives the Reserve form, before it writes the row. The route takes the user ID from the signed session cookie and counts that customer’s rows in the reservations table, and it refuses when there are already two. It must not rely on anything that the browser supplies about the count. (3) Open the reservations table, or reload the customer’s list, and count the rows: there are still two if the server enforces the rule, and three if it does not. The status code of the request does not settle it. Full credit needs: (1) hiding a button is not enforcement, because the request can be made without it; (2) the check is in the server’s route, with the identity from the session cookie and the count from the database; (3) the result is read in the table or the list of reservations: two rows means enforced, three means not. Also acceptable for (3): open the page in two windows while the customer holds one reservation, reserve in the first, and then click the Reserve button that the second window still shows."
+  },
+  {
+    "id": "Practice-27",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A dog-grooming salon’s booking site has an account for each receptionist. Each appointment is a row in the appointments table, and the row’s user_id column records which receptionist made it. In the morning, Maya logs in on the front-desk computer and leaves the browser open. In the afternoon, Jon takes over the desk and, in the same browser window, books an appointment for a customer. Whose ID does the new row hold, and why? What should Jon do before his next booking so that it is recorded as his, and why does that work?",
+    "answer": "Maya’s. The server never learns who is at the keyboard. It reads the user ID from the session cookie that the browser sends with the request, and this browser still holds the cookie from Maya’s login: a cookie belongs to a browser, not to a person. Jon should click Log out and log in with his own username and password. Logging out removes Maya’s cookie from the browser, and his login gives the browser a cookie that holds his ID, which the server then writes into the rows he creates. Full credit needs: (1) Maya’s ID; (2) the server identifies a request by the session cookie that the browser sends, not by the person using the browser; (3) log out and log in as Jon, which replaces the cookie. Also acceptable for (3): Jon logs in in a private window or in another browser, which has its own cookies."
+  },
+  {
+    "id": "Practice-28",
+    "chapter": 11,
+    "chapter_title": "Adding Accounts and a Database",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A barber shop wants three pages. Page 1 shows the opening hours and the address. Page 2 is a price calculator: the customer ticks services from the shop’s public price list, and the page adds them up. Page 3 lets a customer log in and see the appointments booked under that account. A page can be a static file, which is sent as it is and whose JavaScript runs in the browser, or it can be built by a server program at the moment it is asked for. For each page, say which of the two is enough, and give the reason. Then name one cost that the shop takes on with a server program.",
+    "answer": "Page 1: a static file. It is the same for every visitor, and nothing has to be calculated or kept. Page 2: a static file with JavaScript. The price list is public, so nothing needs hiding, the browser can do the addition, and nothing is stored or shared between visitors. Page 3: a server program, with accounts and a database. The appointments are records that must be kept in one place between visits, they differ from customer to customer, and one customer’s must not be sent to another, so a server has to check who is asking and build the page from that customer’s rows. The cost: someone must keep the server program running on a computer that stays on, for as long as the page is offered; the shop also takes on accounts and records to protect. Full credit needs: (1) pages 1 and 2 are static, with the reason for page 2 that the prices are public and the browser can do the work; (2) page 3 needs a server, because the data is kept and shared in one place and has to be kept from other customers, which takes a check of who is asking; (3) one cost: a program that must be kept running, or accounts and data to look after. Also acceptable: building page 2 on the server, if the answer says that it is not needed while the prices are public."
+  },
+  {
+    "id": "Practice-29",
+    "chapter": 12,
+    "chapter_title": "Deployment",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "A hostel’s booking site runs as the Cloud Run service beds. You ask the AI assistant only to find out which version of the site is answering guests and whether last night’s log shows any errors. It asks your permission to run four commands, one at a time. Which one do you refuse, because it does more than look?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "gcloud run services describe beds"
+      },
+      {
+        "letter": "b",
+        "text": "gcloud run revisions list --service beds"
+      },
+      {
+        "letter": "c",
+        "text": "gcloud run services logs read beds --limit 20"
+      },
+      {
+        "letter": "d",
+        "text": "gcloud run deploy beds --source ."
+      }
+    ],
+    "answer": "(d). Read a gcloud command as product, kind of resource, action. deploy uploads the folder you are in and starts a new revision, which replaces the code that guests get, and nothing in your question asked for that. describe, list and logs read only look. (a) reports the service’s address, its settings and the revision that receives the traffic; choosing it takes “describe” for writing something. (b) lists the deployed versions and creates none. (c) prints lines of the log and changes neither the log nor the service.",
+    "correct": "d"
+  },
+  {
+    "id": "Practice-30",
+    "chapter": 12,
+    "chapter_title": "Deployment",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A catering company’s site builds its menu page from menu.csv, a file in the project folder. The teammate who edits the menu has listed menu.csv in .gitignore since the first day, “because it changes every week.” On his laptop the page works at 127.0.0.1. He deploys from that folder with gcloud run deploy catering --source .. What does the copy of the application built by this deploy hold?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "menu.csv as it is on his laptop, because the deploy uploads the folder as it stands and .gitignore matters only to Git."
+      },
+      {
+        "letter": "b",
+        "text": "menu.csv as of his last commit, because the deploy uploads what has been committed and not the folder."
+      },
+      {
+        "letter": "c",
+        "text": "No menu.csv, because the upload leaves out the files that .gitignore lists, as it leaves out .venv."
+      },
+      {
+        "letter": "d",
+        "text": "menu.csv as it is on GitHub, because Cloud Build fetches from the repository any file that the upload lacks."
+      }
+    ],
+    "answer": "(c). gcloud run deploy --source . uploads the current folder without the files that .gitignore lists, so the image holds the code and no menu, and the menu page cannot be built from it. The file was never committed either, so it is not on GitHub and not in any teammate’s clone. .gitignore is for what is rebuilt (.venv) or must not be shared (.env, a local database); a file that the application needs in order to run belongs in the repository, or its content belongs in the database. (a) has half of the rule: the folder is uploaded as it stands, committed or not, but without the ignored files. (b) assumes that a deploy reads Git’s commits. (d) gives GitHub a part in a deploy from a laptop, and it has none.",
+    "correct": "c"
+  },
+  {
+    "id": "Practice-31",
+    "chapter": 15,
+    "chapter_title": "Tests and Continuous Deployment",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "A parking office sells monthly permits through a site. The AI assistant wrote twelve tests from the rules that the office manager listed, and pytest ends with all twelve passing. The manager asks: “So the site does everything right now?” Which answer is accurate?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "Not necessarily. The run shows that what the twelve tests claim is true, and a rule that no test claims was not checked."
+      },
+      {
+        "letter": "b",
+        "text": "Yes. pytest goes through every line of the application, so twelve passes mean that no line is wrong."
+      },
+      {
+        "letter": "c",
+        "text": "Mostly. The twelve rules hold, and the rest of the site is covered as well, because the tests load the whole application."
+      },
+      {
+        "letter": "d",
+        "text": "Not yet. A run on a laptop shows nothing until the same tests have been run against the public site."
+      }
+    ],
+    "answer": "(a). A test is one rule written as a small program, and a green run promises exactly what the tests’ claims compare. A rule that the manager forgot to list, or that the assistant skipped, is unchecked however green the run, which is why the owner matches each rule to a test and asks what is not there. (b) takes pytest for an inspection of the code; it runs the tests it finds and nothing else. (c) takes loading the application for checking it: a test checks only what its own claims compare, whatever else the program loads. (d) assumes that tests must run against the deployed service; they send their requests to the application inside the test program, on a laptop or on GitHub’s computer, and what they establish there is real and limited.",
+    "correct": "a"
+  },
+  {
+    "id": "Practice-32",
+    "chapter": 16,
+    "chapter_title": "Adding AI Through an API",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A youth soccer league’s registration site runs on Cloud Run and reads its database’s connection string from Secret Manager. A workflow on GitHub deploys main after every merge, signed in as a deploy account. To prepare a feature that calls a model, a teammate stores the provider’s key as a new secret and runs a command that fills a variable of the service from it. The command ends with an error: the new revision could not start, because the new secret could not be read. The previous revision keeps answering the parents. Who must be allowed to read the new secret?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The teammate’s own Google account, because she ran the command that fills the variable."
+      },
+      {
+        "letter": "b",
+        "text": "The account that the service runs as, because Cloud Run fills the variable as that account when a copy starts."
+      },
+      {
+        "letter": "c",
+        "text": "The workflow’s deploy account, because it is the account that starts a new revision after every merge."
+      },
+      {
+        "letter": "d",
+        "text": "Every teammate’s Google account, because any of them may have to deploy the service some day."
+      }
+    ],
+    "answer": "(b). When a copy of the service starts, Cloud Run fills the bound variables as the account that the service runs as, so that account must be allowed to read each secret the service is bound to. After the grant, the teammate runs the command again. Nothing was lost meanwhile: Cloud Run sends traffic to a new revision only after it has started, which is why the previous one kept answering. (a) assumes that the service acts as the person who ran the command; your gcloud acts as you, and the service acts as its own account. (c) names the account that brings the code; the deploy account never reads the service’s secrets, and the fewer accounts can read a key that spends money, the better. (d) widens the access for no gain: a person deploys without being able to read the secret, because the reading is done by the service’s account.",
+    "correct": "b"
+  },
+  {
+    "id": "Practice-33",
+    "chapter": 16,
+    "chapter_title": "Adding AI Through an API",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A language school’s site uses a model to suggest a course. The team created one key at the provider and uses it everywhere: it is in .env on three laptops and in Secret Manager for the service on Cloud Run. One night the provider’s usage page shows thousands of requests, while the site’s own log shows no visitors. The team deletes the key on the provider’s site. Which statement is true?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The stranger’s requests stop, and the laptops and the public site keep working, because each of them holds its own copy of the key."
+      },
+      {
+        "letter": "b",
+        "text": "The stranger’s requests go on until the copied key expires, so the team has to wait before a new key is safe."
+      },
+      {
+        "letter": "c",
+        "text": "The stranger’s requests stop, and so does the feature on the public site and on every laptop, until new keys are created and stored."
+      },
+      {
+        "letter": "d",
+        "text": "The deletion was unnecessary, because a key that is kept in Secret Manager can be used only from inside Google Cloud."
+      }
+    ],
+    "answer": "(c). Deleting a key at the provider makes every copy useless at once, the stranger’s and the team’s alike, and with one key for four places all four stop together. The service’s feature fails until a new key is stored as a new version of its secret and the service is deployed, and each laptop needs a new line in .env. With one key per place, the usage page, which lists requests by key, would have shown which place leaked, and the deletion would have stopped that place only. A monthly spending limit caps what such a night can cost. (a) treats copies of one key as separate keys. (b) waits for an expiry that does not come: a key works until someone deletes it. (d) mistakes the place where a key is stored for the place where it can be used; a key works from any computer, and this one was also on three laptops.",
+    "correct": "c"
+  },
+  {
+    "id": "Practice-34",
+    "chapter": 16,
+    "chapter_title": "Adding AI Through an API",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A volunteer tax-help office books appointments through a site. A visitor describes their situation in a sentence, a model names one of the office’s six appointment types, and the application shows a Book button only if that type is on its list. Every test replaces the function that calls the provider with a fake, a function that returns an answer chosen by the test. A workflow runs the tests on GitHub’s computer, which has no key for the provider. Which statements are true? Select all that apply.\n\n(a) The tests can pass on GitHub’s computer, because with the fake in place no request is sent to the provider.\n(b) A green run shows that the model chooses a sensible appointment type for what real visitors write.\n(c) A fake that returns a type that is not on the office’s list lets a test check that no Book button is shown.\n(d) Because the tests need no key, the service on Cloud Run needs no key for this feature either.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (c). (a) is true: the fake stands in for the one function that would send a request, so the rest of the code runs as usual, with no key, at no cost, and with the same answer every time. (b) is false: a fake answers what the test told it to answer, so the tests show how the application handles an answer and nothing about the quality of a real model’s answers; a person checks that with real requests. (c) is true: the fake supplies a wrong answer on purpose, and the test claims that the application’s check withholds the button. (d) is false: a fake is in place only while a test runs. At the public address the real function calls the provider, and it needs a key that someone stored for the service in Secret Manager and bound to its settings. A small version of this application confirmed (a), (b) and (c)."
+  },
+  {
+    "id": "Practice-35",
+    "chapter": 15,
+    "chapter_title": "Tests and Continuous Deployment",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A public library lends museum passes through a site, and a member may hold at most two passes at a time. In app.py the limit is the line MAX_PASSES = 2, and a request for one pass more is refused with the message You already hold two passes. The AI assistant wrote test_third_pass_is_refused with pytest and Flask’s test client: a member borrows two passes and asks for a third, and the test’s only claim is that the page then shows that message. The test passes. Which statements are true? Select all that apply.\n\n(a) The test would also pass if the application showed that message and saved the third loan all the same.\n(b) A second claim, that the loans table holds two rows for this member, would make the test check the rule and not only the message.\n(c) With the line changed by hand to MAX_PASSES = 5, pytest reports this test as failed.\n(d) The test can run on a computer on which the site’s server has not been started.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (b), (c), (d). All four are true. (a): the test reads the page and never looks at the table, and a message can say one thing while the table says another. (b): a claim about the table checks what the rule is about, the loans, and the broken application of (a) would fail it. (c): with a limit of five the third pass is lent, the page does not show the message, and the claim fails. A failure made on purpose is the proof that a test watches the rule; git restore app.py then puts the file back, with nothing committed. (d): Flask’s test client sends each request to the application from inside the test program, with no server running and no browser open, which is also why the same test runs on GitHub’s computer. A small version of this application confirmed all four."
+  },
+  {
+    "id": "Practice-36",
+    "chapter": 16,
+    "chapter_title": "Adding AI Through an API",
+    "difficulty": "Extra hard",
+    "type": "SA",
+    "text": "A student club collects its dues through a site on Cloud Run. The rows are in a PostgreSQL database at a database company, and the service reads the production connection string and a model provider’s key from Secret Manager. On a laptop the settings are in .env, which .gitignore lists, and the application stops at start when a setting is missing. main requires a pull request with a green check from a workflow that runs the tests on GitHub’s computer and, after each merge, deploys main signed in as a deploy account. Nadia joins, becomes a collaborator on GitHub, and clones the repository. Which statements are true? Select all that apply.\n\n(a) Her changes can reach the public site although she has no access to the club’s Google Cloud project.\n(b) Right after the clone, the application stops at start on her laptop, because the repository holds the names of the settings and not their values.\n(c) With the production connection string in her .env, the accounts she registers while trying a change at 127.0.0.1 stay on her laptop.\n(d) If she copies the service’s model key into her .env, the provider’s usage page, which lists requests by key, still tells her requests apart from the service’s.\n(e) The check on her first pull request runs the tests with the values in her .env.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (b). (a) is true: she pushes a branch and opens a pull request, and after the merge the workflow deploys as its own account; the deploy depends on nobody’s laptop and on nobody’s Google account. (b) is true: .env was never committed, so a clone holds the code that asks for the settings by name and no values. She writes her own .env, with a development database’s connection string and keys of her own. (c) is false: the connection string decides where the rows go, and with the production string her test accounts are rows in the database that the members use, whichever computer runs the code. (d) is false: one key in two places is one line on the usage page; a key made for her laptop keeps her requests apart and can be deleted without stopping the service. (e) is false: GitHub’s computer starts with a copy of the repository and nothing else, so no value from anyone’s .env reaches it."
+  },
+  {
+    "id": "Practice-37",
+    "chapter": 13,
+    "chapter_title": "Data and Secrets",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A locksmith takes job requests through a site on Cloud Run. Until last month, the service’s four settings were plain environment variables. Then the database’s connection string and the key that signs session cookies were moved into Secret Manager and bound to the service, while SHOP_NAME and OWNER_USERNAME stayed plain. The owner registered the account marta long ago, with a password that only she knows. Which statements are true? Select all that apply.\n\n(a) The service’s settings now show the shop’s name and the owner’s username, and for the other two the name of a secret in place of the value.\n(b) A person who reads OWNER_USERNAME in the settings can log in to the site as the owner.\n(c) The application’s code did not have to change for the move, because it still reads four environment variables.\n(d) Each teammate’s laptop now reads the two secrets from Secret Manager as well, so the laptops no longer need .env.\n(e) If the signing key is replaced by a new version of its secret and the service is deployed, customers are logged out once, and their passwords still work.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (c), (e). (a) is true: a plain variable is shown with its value to anyone who can open the project, and a bound one with the secret’s name and version. (b) is false: the setting names an account and opens nothing. The account’s password protects it, which is why a username may stay in plain sight. (c) is true: when a copy starts, Cloud Run fills the bound variables from the secrets, and the program asks for the same four names as before, as it does on a laptop with .env. (d) is false: Secret Manager serves the service. On a laptop the program still gets its four variables from .env, which Git ignores and which names a development database, not the production one. (e) is true: no existing cookie matches the new key, so every session ends, while the accounts and their password hashes are rows in the database, which the key does not touch. A small Flask application confirmed (e)."
+  },
+  {
+    "id": "Practice-38",
+    "chapter": 15,
+    "chapter_title": "Tests and Continuous Deployment",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "A pet groomer’s booking site is deployed by a workflow on GitHub. After every merge it tests main, and if the tests pass, a deploy job signs in to Google Cloud as the service account salon-deployer, whose key is stored as a GitHub secret. On the first run of the new deploy job, the tests pass and the deploy job fails: its log says that salon-deployer lacks a permission that the deploy needs. A teammate proposes: “Give salon-deployer the Owner role on the project. Then it never fails for a permission again.” What do customers see while the run is red? What do you do in place of the teammate’s proposal, and why?",
+    "answer": "Customers see the site as it was: no new revision was started, so the previous one keeps answering, and main now holds a change that nobody is running. Grant salon-deployer a role that contains the permission named in the log, and run the job again; if a later step lacks another permission, do the same for that one. Do not grant Owner. The account’s key does not expire, and whoever holds a copy of it acts as salon-deployer from any computer, so the account should be able to do what a deploy needs and nothing else. With Owner, a leaked key could delete the service, change who has access to the project, and read the service’s settings. Full credit needs: (1) the previous revision keeps serving, so customers notice nothing; (2) grant only the role that the deploy lacks, and run the job again; (3) the reason: a long-lived key carries whatever authority its account has, to anyone who obtains a copy. Also acceptable: adding that a key which someone else has seen is deleted in the project and replaced in the GitHub secret."
+  },
+  {
+    "id": "Practice-39",
+    "chapter": 16,
+    "chapter_title": "Adding AI Through an API",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "You are asked to review a pull request titled Summarize visit notes, for a physiotherapy practice’s site. Its description reads: “Sends each patient’s visit notes to a model and shows the therapist a three-line summary. All tests pass.” The check is green. Before you approve, name three things that you look for on Files changed or ask the author, and say why each one matters.",
+    "answer": "Any three of the following, each with its reason. What the request contains: the lines that build it show exactly what is sent, and everything sent leaves the practice’s system for the provider, so the request should hold what the summary needs and not the patient’s name, birth date or insurance number, and the practice has to agree that the notes leave at all. What the application does with the answer: a summary is a help and not a record, so the full notes must stay in front of the therapist, and nothing should be decided from three lines alone. What the therapist sees when the call fails or is slow: a short message and the notes themselves, not an error page. How the tests treat the model: they should replace the call with a fake, or the check would need a key and spend money; and if they do, “all tests pass” says nothing about the quality of the summaries, so ask which real notes the author tried and what came back. Where the key is: nowhere in the diff, but in .env on the laptop and, for the service, in Secret Manager and bound to its settings, or the feature fails at the public address. What a month costs at the practice’s number of visits. Full credit needs: (1) three distinct points; (2) a reason for each; (3) at least one point about what leaves the practice’s system. Also acceptable: asking whether the practice wants the feature at all, which is the reviewer’s question that no tool answers."
+  },
+  {
+    "id": "Practice-40",
+    "chapter": 12,
+    "chapter_title": "Deployment",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "You keep a deli’s ordering site, which runs as the Cloud Run service orders in the project deli-live. In your clone of the repository you have been trying an unfinished loyalty-card page, which you have not committed. A customer reports a wrong price. You correct it in the same folder and are about to run the command below. Its last part, --source ., tells it to build from the current folder, and the command names no project. Last semester you used this laptop to deploy a different course project.\n\ngcloud run deploy orders --source .\n\nTwo things decide what goes online and where it goes. Name them, say what could go wrong with each, and say what you check or do before you run the command.",
+    "answer": "What goes online is the folder as it stands, committed or not, so this deploy would put the unfinished loyalty-card page in front of customers together with the corrected price. Check with git status, move the experiment to a branch of its own, and deploy from a clean, up-to-date main that holds the correction and nothing else. Where it goes is decided by the default project of gcloud on this laptop, because the command names none: if the default is still last semester’s project, the command creates or replaces a service named orders there, and the deli’s customers keep seeing the wrong price. Check the default with gcloud config get-value project, or name the project in the command, so that the default does not matter. Full credit needs: (1) the upload is the folder, uncommitted work included, with what that means here; (2) with no project named, the laptop’s default project decides where the deploy goes; (3) a check or a remedy for each. Answers in words are enough (“ask which project is the default”, “name the project in the command”); the spelling of a gcloud command is not required. Also acceptable: any command that only looks and shows the current project or its services, and sending the correction through a pull request first if the team works that way."
+  },
+  {
+    "id": "Practice-41",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "The manager of a property-management office has to send a tenant’s lease, a confidential file, to the office’s lawyer. A colleague suggests: “Run the file through SHA-256 and email the result. It looks like noise, so nobody else can read it, and the lawyer can turn it back into the lease.” What is wrong with the suggestion?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "Nothing, as long as the lawyer uses SHA-256 too, since the same function gives the same result on every computer."
+      },
+      {
+        "letter": "b",
+        "text": "A hash is turned back with the key that made it, and the colleague has not said how that key reaches the lawyer."
+      },
+      {
+        "letter": "c",
+        "text": "A hash has no key and no practical way back; the lawyer could check a copy with it, not read the lease."
+      },
+      {
+        "letter": "d",
+        "text": "The hash of a long file is too long to email; hashing suits short texts such as passwords, and encryption suits files."
+      }
+    ],
+    "answer": "(c). A hash function turns data of any length into a short value of fixed length. It uses no key, and there is nothing to decrypt: nobody can in practice recover the data from its hash. What a hash is good for is comparison, so the lawyer could hash a copy of the lease that reached him another way and see whether it is the same file. To keep the lease secret on its way, the manager needs encryption. The misunderstandings: (a) takes “the same input always gives the same hash” for a way of getting the input back; (b) treats a hash as encryption, with a key that reverses it; (d) thinks that a hash grows with the data, when a SHA-256 hash is 64 characters for one word and for a whole disk.",
+    "correct": "c"
+  },
+  {
+    "id": "Practice-42",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Easy",
+    "type": "MC",
+    "text": "A parent registers her children on a youth soccer league’s website. Months later she clicks Forgot password, and the site emails her the password she chose at registration. She uses the same password for her email account. What does the email tell her about the site?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "It keeps her password itself, or in a form it can turn back, so a copy of its data could expose it."
+      },
+      {
+        "letter": "b",
+        "text": "It keeps a salted hash, and it used the salt stored beside the hash to compute her password again when she asked."
+      },
+      {
+        "letter": "c",
+        "text": "It keeps no password at all; it read hers from the session cookie that her browser sent along with the request."
+      },
+      {
+        "letter": "d",
+        "text": "It keeps a hash, as it should, and the email was safe to send because the site’s address begins with https://."
+      }
+    ],
+    "answer": "(a). A site that keeps only a hash of a password has nothing to send back, because a hash has no way back to the password; all it can offer is a way to set a new one. A site that can email the old password is storing it, readable or encrypted under a key that the site holds too, so whoever copies its data, and that key if there is one, has her password. She should give her email account a different password now. The misunderstandings: (b) takes the salt for a key that reverses the hash, when a salt only makes equal passwords hash to different values; (c) puts the password in the session cookie, which records who is logged in and never the password; (d) keeps believing in the hash after the site has shown that it can produce the password, and takes HTTPS, which encrypts a connection, for a statement about how the site stores data.",
+    "correct": "a"
+  },
+  {
+    "id": "Practice-43",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Medium",
+    "type": "MC",
+    "text": "A community library’s room-booking application stores, for each staff account, a random salt and a slow hash computed from that salt and the password. Two librarians discover that they chose the same password, yet the values stored in their two rows are different. A volunteer says that the table must be damaged. Which explanation is right?",
+    "options": [
+      {
+        "letter": "a",
+        "text": "The volunteer is right: a hash function gives equal results for equal inputs, so one of the two rows was changed after it was written."
+      },
+      {
+        "letter": "b",
+        "text": "The rows differ because the function is slow; a fast function such as SHA-256, used with the same salts, would have stored equal values."
+      },
+      {
+        "letter": "c",
+        "text": "The rows differ because each is encrypted with its own salt; at login the application decrypts the row and compares it with what was typed."
+      },
+      {
+        "letter": "d",
+        "text": "The rows differ because each has its own salt; at login the application hashes what was typed with that row’s salt and compares."
+      }
+    ],
+    "answer": "(d). The salt is mixed in before hashing, so the two inputs were different although the passwords were the same, and different inputs give unrelated hashes. That is the purpose of the salt: nobody who reads the table can see which accounts share a password, and a ready-made table of hashes is useless. The login still works, because the salt is stored in the row: the application hashes the submitted password with that row’s salt, the same slow way, and compares the result with the stored hash. The password is never stored and never recovered. The misunderstandings: (a) forgets that the salt is part of the input; (b) gives the salt’s effect to the slowness, which only makes each guess cost time; (c) treats the stored value as encrypted, when a hash has no key and nothing in it can be decrypted.",
+    "correct": "d"
+  },
+  {
+    "id": "Practice-44",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Easy",
+    "type": "SA",
+    "text": "A water-testing laboratory emails each client its reports as PDF files, each with a digital signature. The laboratory makes the signatures with its private key, which it keeps on one computer, and its public key is printed in the contract that every client signed. Which statements are true? Select all that apply.\n\n(a) A client can check a report’s signature with the public key alone, without knowing any secret.\n(b) If someone changes one digit in a report, the signature made for the original no longer verifies.\n(c) Anyone who obtains a signed report can read it, because a signature hides nothing.\n(d) If a copy of the private key leaves the laboratory, a report signed with the copy verifies exactly like a genuine one.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (b), (c), (d). All four are true. (a) The private key signs and the public key verifies, so checking needs nothing secret; the clients have the right key because it reached them in the contract, apart from the reports. (b) The signature depends on the document’s hash, and one changed digit gives a different hash, so the old signature fails for the changed report, and nobody without the private key can make a new one that fits. (c) Signing is not encrypting: the report stays readable, and the signature only proves who signed it and that it is unchanged. (d) A signature proves that a holder of the private key signed, so a copy of that key signs in the laboratory’s name, and no check can tell the difference. That is why the key is in one place, and why a key that may have been copied is replaced and the clients are given the new public key."
+  },
+  {
+    "id": "Practice-45",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A restaurant owner on an airport’s Wi-Fi opens https://orders.fernhill-nursery.example, a site she has not used before, to order plants and pay by card. The browser shows the padlock, and she wonders what it promises. Which statements about this connection are true? Select all that apply.\n\n(a) The server sent a certificate: its public key and its host name, signed by an authority that the browser already trusts.\n(b) The key that encrypts her order travelled from the server to the browser inside that certificate.\n(c) Her order is encrypted with the server’s public key, because a key pair works faster than one shared key.\n(d) Someone on the same Wi-Fi who records the whole connection cannot read her order, because the session key was never sent.\n(e) The padlock shows that the nursery keeps its customers’ orders encrypted in its database.\n\nType the letters of the statements that are true.",
+    "answer": "(a), (d). (a) True: the certificate ties a public key to a host name, and the browser accepts it only if the name matches the address, the dates include today, and the signature is from an authority it trusts. (b) False: the certificate carries the server’s public key, which is no secret. The key that encrypts the traffic is a session key that the two sides agree on at the start of the connection, each computing it from its own secret and a number the other sent, so it never travels. (c) False: a key pair is far slower than a shared key and handles only short messages, so the key pair serves to prove who the server is, and the order is encrypted symmetrically with the session key. (d) True: the eavesdropper sees what was sent, and the session key was not among it. (e) False: HTTPS protects the connection between the browser and the server. It says nothing about how the nursery stores the order, or about whether the nursery is honest."
+  },
+  {
+    "id": "Practice-46",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "The head office of a pizza franchise sends its 30 shops a price file every week. So that each shop can check the file, head office computes a signature over it with a secret key (an HMAC) and has given every shop a copy of that key. One week a file with wrong prices reaches every shop, and its signature checks out. Head office says that it did not send the file. (a) What does a signature that checks out prove in this design, and why can the sender not be identified? (b) Which kind of signature should head office use instead, and which key would each shop hold?",
+    "answer": "(a) The signature proves that the file was signed by someone who holds the secret key and that it has not changed since. With this kind of signature, checking needs the same key as signing, so every party that can check can also sign: head office, each of the 30 shops, and anyone who copied the key from one of them. The file could have come from any of them, and the signature cannot say which. (b) Head office should sign with a key pair: it keeps the private key in one place and signs each file with it, and every shop holds the public key, which verifies a signature and cannot produce one. Full credit needs: (1) the signature proves only “from a holder of the shared key, and unchanged”; (2) all the shops hold that key, so any of them, or anyone with a copy, could have signed the false file; (3) a digital signature, with the private key at head office only and the public key at the shops. Also acceptable: adding that the shared key must be retired, since its copies cannot be called back."
+  },
+  {
+    "id": "Practice-47",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Medium",
+    "type": "SA",
+    "text": "A landscaping company is choosing a time-clock system that will hold its employees’ hours and bank details. One vendor’s brochure says: “Your data is safe with us. Our encryption method is our own invention and has never been published, so no attacker knows how to break it.” (a) Why is this claim not a reason to trust the product? (b) In a well-designed system, what is the one thing that has to stay secret? (c) Write one question you would put to this vendor instead.",
+    "answer": "(a) A method that nobody outside the company knows is a method that nobody outside the company has checked. A method also does not stay secret: products are taken apart and employees change jobs, and once the method is known, nothing else protects the data. (b) The key. Sound systems use published algorithms, such as AES, that many people have studied, and what makes one customer’s data unreadable to everyone else is the key alone. (c) For example: “Which published algorithm encrypts our data, where are the keys kept, and who can read them?” or “How are our employees’ passwords stored?” Full credit needs: (1) unpublished means unexamined, or the method must be assumed to become known; (2) only the key is secret, never the method; (3) a question about the published algorithm in use, about where the keys are and who holds them, or about how passwords are stored. Also acceptable: noting that the product may still be sound, and that the claim adds nothing to the case for it."
+  },
+  {
+    "id": "Practice-48",
+    "chapter": 17,
+    "chapter_title": "Basics of Cybersecurity: Keys, Hashes, and Signatures",
+    "difficulty": "Hard",
+    "type": "SA",
+    "text": "You asked an AI coding assistant to add customer accounts to a hair salon’s booking page. Its summary of what it built says: “(1) Passwords are stored encrypted with AES. The key is in the application’s settings, so that staff can look up the password of a customer who forgets it. (2) After login, the customer’s number is kept in a cookie, customer=118, which the server reads on every request.” For each of the two items, say what someone could do that they should not be able to do, and what you would ask the assistant to build instead.",
+    "answer": "(1) Whoever has the database and the key, which includes every staff member who can look passwords up and anyone who copies both, can read every customer’s password, and many customers use the same password elsewhere. Ask for a salted, slow password hash from the library the application already uses, so that nothing stored can be turned back into a password, and for a way to set a new password in place of the lookup. (2) A customer can change the number in the cookie to another customer’s number, and the server has no way to notice, so she sees or changes someone else’s bookings. Ask for a session cookie that the server signs with a secret key that only the server holds and that is kept out of the code, so that a cookie whose data was changed is rejected. Full credit needs: (1) the passwords are recoverable by whoever holds the key, staff included, and the remedy is a salted, slow hash with a password reset; (2) an unsigned cookie can be edited to impersonate another customer, and the remedy is a signature made with a key only the server holds. Also acceptable in (2): keeping the session on the server and only a random identifier in the cookie."
+  }
+]

@@ -1,7 +1,7 @@
 # in-class-poll
 
-A small Flask app for running practice-quiz sessions in class. The problems and
-their answers come from `files/practice-problems.pdf`.
+A small Flask app for running practice-quiz sessions in class. It serves one of
+two problem sets in `files/` (see "Problem sets" below).
 
 ## How it works
 
@@ -30,8 +30,15 @@ python main.py
 
 Then open http://127.0.0.1:8080.
 
-`files/problems.json` is a cache of the parsed PDF. It is rebuilt automatically
-when the PDF is newer, or by hand with `python problems.py`.
+## Problem sets
+
+- `files/final-practice-problems.json`: the final-exam practice problems, copied
+  from the book's exam bank. This is the set the app serves.
+- `files/midterm-prep-problems.json`: the midterm prep problems, parsed from
+  `files/practice-problems.pdf`. Rebuild it after changing the PDF with
+  `python problems.py`.
+
+To switch sets, change `ACTIVE_PATH` in `problems.py`.
 
 ## Deploy to Google Cloud Run
 

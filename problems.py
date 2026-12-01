@@ -1,6 +1,12 @@
-"""Extract the practice problems and their answers from files/practice-problems.pdf.
+"""The problem sets the app can serve.
 
-Each problem becomes a dict:
+There are two, both in files/:
+    midterm-prep-problems.json    parsed from practice-problems.pdf by this module
+    final-practice-problems.json  copied from the book's exam bank
+
+ACTIVE_PATH below picks the one the app serves.
+
+Each problem is a dict:
     id          "4.MC7"
     chapter     4
     chapter_title "Tracking Changes with Git"
@@ -19,7 +25,11 @@ import pymupdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PDF_PATH = os.path.join(HERE, "files", "practice-problems.pdf")
-CACHE_PATH = os.path.join(HERE, "files", "problems.json")
+MIDTERM_PATH = os.path.join(HERE, "files", "midterm-prep-problems.json")
+FINAL_PATH = os.path.join(HERE, "files", "final-practice-problems.json")
+
+# The set the app serves. Change to MIDTERM_PATH to go back to the midterm set.
+ACTIVE_PATH = FINAL_PATH
 
 PROBLEM_RE = re.compile(r"^(\d+)\.(MC|SA)(\d+)\.\s*(.*)$")
 OPTION_RE = re.compile(r"^\(([a-d])\)\s*(.*)$")
@@ -152,22 +162,15 @@ def parse(pdf_path=PDF_PATH):
     return problems
 
 
-def load(pdf_path=PDF_PATH, cache_path=CACHE_PATH):
-    """Return the problems, parsing the PDF (and caching to JSON) if needed."""
-    if os.path.exists(cache_path) and os.path.getmtime(cache_path) >= os.path.getmtime(pdf_path):
-        with open(cache_path, encoding="utf-8") as f:
-            return json.load(f)
-    problems = parse(pdf_path)
-    try:
-        with open(cache_path, "w", encoding="utf-8") as f:
-            json.dump(problems, f, indent=2, ensure_ascii=False)
-    except OSError:
-        pass  # a read-only filesystem is fine; we just parse again next start
-    return problems
+def load(path=ACTIVE_PATH):
+    """Return the problems of the active set."""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 if __name__ == "__main__":
+    # Rebuild the midterm set from the PDF.
     ps = parse()
-    with open(CACHE_PATH, "w", encoding="utf-8") as f:
+    with open(MIDTERM_PATH, "w", encoding="utf-8") as f:
         json.dump(ps, f, indent=2, ensure_ascii=False)
-    print(f"{len(ps)} problems written to {CACHE_PATH}")
+    print(f"{len(ps)} problems written to {MIDTERM_PATH}")

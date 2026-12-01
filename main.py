@@ -2,7 +2,7 @@
 
 The instructor opens the site, which creates a session and two links: a host
 page (instructor only) and a student link to share. The instructor samples
-random problems from the practice-problems PDF; students answer; the instructor
+random problems from the active problem set; students answer; the instructor
 reveals the response statistics and/or the official solution.
 
 All state is in memory. Run with a single worker process (see Procfile).
